@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/H8-FSJS-P2S5/gc01-TheresiaSamantha#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "pg": "^8.16.3",

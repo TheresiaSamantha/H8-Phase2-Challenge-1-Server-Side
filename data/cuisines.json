@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Tahu Isi",
+    "description": "Tahu goreng berisi sayuran segar dan rempah pilihan.",
+    "price": 12000,
+    "imgUrl": "https://example.com/images/tahu_isi.jpg",
+    "CategoryId": 1,
+    "AuthorId": 1
+  },
+  {
+    "name": "Sate Ayam",
+    "description": "Potongan daging ayam dibakar dengan bumbu kacang khas.",
+    "price": 25000,
+    "imgUrl": "https://example.com/images/sate_ayam.jpg",
+    "CategoryId": 2,
+    "AuthorId": 2
+  },
+  {
+    "name": "Nasi Goreng Spesial",
+    "description": "Nasi goreng dengan telur, ayam, dan udang pilihan.",
+    "price": 28000,
+    "imgUrl": "https://example.com/images/nasi_goreng_spesial.jpg",
+    "CategoryId": 2,
+    "AuthorId": 3
+  },
+  {
+    "name": "Es Campur",
+    "description": "Minuman manis berisi buah segar, cincau, dan sirup.",
+    "price": 18000,
+    "imgUrl": "https://example.com/images/es_campur.jpg",
+    "CategoryId": 4,
+    "AuthorId": 4
+  },
+  {
+    "name": "Kue Lapis",
+    "description": "Kue tradisional dengan lapisan warna-warni yang manis dan lembut.",
+    "price": 10000,
+    "imgUrl": "https://example.com/images/kue_lapis.jpg",
+    "CategoryId": 3,
+    "AuthorId": 5
+  },
+  {
+    "name": "Gado-Gado",
+    "description": "Sayuran rebus dengan saus kacang gurih khas Indonesia.",
+    "price": 22000,
+    "imgUrl": "https://example.com/images/gado_gado.jpg",
+    "CategoryId": 5,
+    "AuthorId": 2
+  },
+  {
+    "name": "Ikan Bakar Jimbaran",
+    "description": "Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.",
+    "price": 45000,
+    "imgUrl": "https://example.com/images/ikan_bakar.jpg",
+    "CategoryId": 6,
+    "AuthorId": 3
+  },
+  {
+    "name": "Burger Keju",
+    "description": "Burger sapi dengan keju leleh dan saus spesial.",
+    "price": 32000,
+    "imgUrl": "https://example.com/images/burger_keju.jpg",
+    "CategoryId": 7,
+    "AuthorId": 1
+  },
+  {
+    "name": "Nasi Liwet Sunda",
+    "description": "Nasi gurih khas Sunda disajikan dengan ikan asin dan lalapan.",
+    "price": 30000,
+    "imgUrl": "https://example.com/images/nasi_liwet.jpg",
+    "CategoryId": 8,
+    "AuthorId": 4
+  },
+  {
+    "name": "Pisang Goreng",
+    "description": "Pisang matang digoreng hingga renyah dan manis alami.",
+    "price": 10000,
+    "imgUrl": "https://example.com/images/pisang_goreng.jpg",
+    "CategoryId": 1,
+    "AuthorId": 5
+  },
+  {
+    "name": "Mie Goreng Jawa",
+    "description": "Mie goreng khas Jawa dengan ayam dan sayuran segar.",
+    "price": 27000,
+    "imgUrl": "https://example.com/images/mie_goreng_jawa.jpg",
+    "CategoryId": 2,
+    "AuthorId": 3
+  },
+  {
+    "name": "Puding Cokelat",
+    "description": "Puding lembut dengan rasa cokelat pekat dan susu manis.",
+    "price": 15000,
+    "imgUrl": "https://example.com/images/puding_cokelat.jpg",
+    "CategoryId": 3,
+    "AuthorId": 2
+  },
+  {
+    "name": "Es Teh Manis",
+    "description": "Minuman teh hitam dingin dengan gula pasir alami.",
+    "price": 8000,
+    "imgUrl": "https://example.com/images/es_teh_manis.jpg",
+    "CategoryId": 4,
+    "AuthorId": 1
+  },
+  {
+    "name": "Salad Sayur Vegan",
+    "description": "Campuran sayuran segar dengan saus vinaigrette ringan.",
+    "price": 25000,
+    "imgUrl": "https://example.com/images/salad_vegan.jpg",
+    "CategoryId": 5,
+    "AuthorId": 4
+  },
+  {
+    "name": "Udang Saus Tiram",
+    "description": "Udang segar dimasak dengan saus tiram gurih dan bawang putih.",
+    "price": 40000,
+    "imgUrl": "https://example.com/images/udang_saus_tiram.jpg",
+    "CategoryId": 6,
+    "AuthorId": 5
+  },
+  {
+    "name": "Kentang Goreng",
+    "description": "Potongan kentang goreng renyah disajikan dengan saus tomat.",
+    "price": 15000,
+    "imgUrl": "https://example.com/images/kentang_goreng.jpg",
+    "CategoryId": 7,
+    "AuthorId": 2
+  },
+  {
+    "name": "Soto Betawi",
+    "description": "Sup daging sapi dengan santan kental khas Betawi.",
+    "price": 35000,
+    "imgUrl": "https://example.com/images/soto_betawi.jpg",
+    "CategoryId": 8,
+    "AuthorId": 3
+  },
+  {
+    "name": "Tempe Mendoan",
+    "description": "Tempe tipis goreng setengah matang dengan tepung bumbu.",
+    "price": 12000,
+    "imgUrl": "https://example.com/images/tempe_mendoan.jpg",
+    "CategoryId": 1,
+    "AuthorId": 1
+  },
+  {
+    "name": "Ayam Geprek",
+    "description": "Ayam goreng tepung dengan sambal pedas ulek khas Jawa.",
+    "price": 25000,
+    "imgUrl": "https://example.com/images/ayam_geprek.jpg",
+    "CategoryId": 2,
+    "AuthorId": 4
+  },
+  {
+    "name": "Cendol Dawet",
+    "description": "Minuman manis tradisional dari tepung beras dan gula merah.",
+    "price": 12000,
+    "imgUrl": "https://example.com/images/cendol_dawet.jpg",
+    "CategoryId": 4,
+    "AuthorId": 5
+  }
+]

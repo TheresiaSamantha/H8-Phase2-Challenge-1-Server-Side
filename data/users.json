@@ -1,0 +1,42 @@
+[
+  {
+    "userName": "Budi Santoso",
+    "email": "budi.santoso@example.com",
+    "password": "budi123",
+    "role": "Admin",
+    "phoneNumber": "081234567890",
+    "address": "Jl. Merdeka No. 10, Jakarta"
+  },
+  {
+    "userName": "Siti Rahma",
+    "email": "siti.rahma@example.com",
+    "password": "siti123",
+    "role": "Staff",
+    "phoneNumber": "082134567891",
+    "address": "Jl. Sudirman No. 25, Bandung"
+  },
+  {
+    "userName": "Andi Pratama",
+    "email": "andi.pratama@example.com",
+    "password": "andi123",
+    "role": "Staff",
+    "phoneNumber": "083134567892",
+    "address": "Jl. Diponegoro No. 8, Surabaya"
+  },
+  {
+    "userName": "Rina Marlina",
+    "email": "rina.marlina@example.com",
+    "password": "rina123",
+    "role": "Admin",
+    "phoneNumber": "084134567893",
+    "address": "Jl. Gajah Mada No. 17, Yogyakarta"
+  },
+  {
+    "userName": "Dedi Kurniawan",
+    "email": "dedi.kurniawan@example.com",
+    "password": "dedi123",
+    "role": "Staff",
+    "phoneNumber": "085134567894",
+    "address": "Jl. Ahmad Yani No. 33, Medan"
+  }
+]
