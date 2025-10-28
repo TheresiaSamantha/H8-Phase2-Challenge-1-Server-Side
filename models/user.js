@@ -9,7 +9,7 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      User.hasMany(models.Cuisine);
+      User.hasMany(models.Cuisine, { foreignKey: "AuthorId" });
     }
   }
   User.init(
