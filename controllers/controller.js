@@ -12,7 +12,7 @@ class Controller {
   static async getCuisines(req, res) {
     try {
       const data = await Cuisine.findAll();
-      res.json(data);
+      res.status(200).json(data);
     } catch (err) {
       console.log(err, "<<<<< Controllor.getCuisines");
       res.status(500).json({ message: "Internal Server Error" });
