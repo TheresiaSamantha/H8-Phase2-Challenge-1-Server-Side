@@ -11,6 +11,10 @@ app.use(express.json());
 
 app.get("/", Controller.home);
 
+// user
+app.post("/register", ControllerUser.register);
+app.post("/login", ControllerUser.login);
+
 // table utama
 app.get("/cuisines", Controller.getCuisines);
 app.post("/cuisines", Controller.createCuisines);

@@ -14,7 +14,11 @@ List of available endpoints:
 Routes below need authentication:
 
 - `GET /cuisines`
+- `GET /cuisines/:id`
 - `POST /cuisines`
+- `GET /category`
+- `GET /category/:id`
+- `POST /category`
 
 Routes below need authorization:
 
@@ -22,4 +26,35 @@ Routes below need authorization:
 
 - `DELETE /cuisines/:id`
 - `PUT /cuisines/:id`
-- `PATCH /cuisines/:id/stock`
+- `DELETE /category/:id`
+- `PUT /category/:id`
+
+# 3. GET /cuisines
+
+Description:
+
+- Get semua data dari table Cuisines
+
+_Response (200 - OK)_
+
+```json
+{
+  "id": "number",
+  "name": "string",
+  "description": "string",
+  "price": "number",
+  "imgUrl": "string",
+  "CategoryId": "number",
+  "AuthorId": "number"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;

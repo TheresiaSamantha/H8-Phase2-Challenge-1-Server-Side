@@ -65,6 +65,7 @@ module.exports = (sequelize, DataTypes) => {
     }
   );
   User.beforeCreate((user) => {
+    user.role = "Staff";
     const hash = addUser(user.password);
     user.password = hash;
   });

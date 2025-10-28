@@ -6,7 +6,7 @@ class ControllerCategory {
       const data = await Category.findAll();
       res.status(200).json(data);
     } catch (err) {
-      console.log(err, "<<<<< Controllor.getCategory");
+      console.log(err, "<<<<< ControllerCategory.getCategory");
       res.status(500).json({ message: "Internal Server Error" });
     }
   }
@@ -15,7 +15,7 @@ class ControllerCategory {
       const data = await Category.create(req.body);
       res.status(201).json({ message: "Category created", data });
     } catch (err) {
-      console.log(err, "<<<<< Controllor.createCategory");
+      console.log(err, "<<<<< ControllerCategory.createCategory");
       if (err.name === "SequelizeValidationError") {
         res.status(400).json({ message: err.errors[0].message });
       } else {
@@ -33,7 +33,7 @@ class ControllerCategory {
       await data.update(req.body);
       res.status(200).json({ message: "Category Update" });
     } catch (err) {
-      console.log(err, "<<<<< Controllor.updateCategory");
+      console.log(err, "<<<<< ControllerCategory.updateCategory");
       res.status(500).json({ message: "Internal Server Error" });
     }
   }
