@@ -12,13 +12,17 @@ app.use(express.json());
 app.get("/", Controller.home);
 
 // user
-app.post("/register", ControllerUser.register);
+app.post("/addUser", ControllerUser.addUser);
 app.post("/login", ControllerUser.login);
 
+// public
+app.get("/pub/cuisines", Controller.getCuisines);
+app.get("/pub/cuisines/:id", Controller.getCuisinesId);
+
 // table utama
-app.get("/cuisines", Controller.getCuisines);
+app.get("/cuisines", Controller.getCuisinesAut);
 app.post("/cuisines", Controller.createCuisines);
-app.get("/cuisines/:id", Controller.getCuisinesId);
+app.get("/cuisines/:id", Controller.getCuisinesIdAut);
 app.put("/cuisines/:id", Controller.updateCuisines);
 app.delete("/cuisines/:id", Controller.deleteCuisines);
 
@@ -26,10 +30,6 @@ app.delete("/cuisines/:id", Controller.deleteCuisines);
 app.get("/category", ControllerCategory.getCategory);
 app.post("/category", ControllerCategory.createCategory);
 app.put("/category/:id", ControllerCategory.updateCategory);
-
-// public
-app.get("/pub/cuisines", Controller.getCuisines);
-app.post("/pub/cuisines", Controller.createCuisines);
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);

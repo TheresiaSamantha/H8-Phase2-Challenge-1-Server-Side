@@ -2,11 +2,11 @@ const { User } = require("../models");
 const { logIn } = require("../helpers/bcrypt.js");
 const { Op } = require("sequelize");
 class ControllerUser {
-  static async register(req, res) {
+  static async addUser(req, res) {
     try {
       const user = await User.create(req.body);
       res.status(201).json({
-        message: "Register Success",
+        message: "Add User Success",
         data: {
           id: user.id,
           email: user.email,
@@ -29,8 +29,30 @@ class ControllerUser {
     }
   }
   static async login(req, res) {
+    const { email, password } = req.body;
+    // check input
+    if (!email) {
+      res.status(400).json({ message: "email is required" });
+      return;
+    }
+    if (!password) {
+      res.status(400).json({ message: "password is required" });
+      return;
+    }
     try {
-      res.json({ message: "welcome home" });
+      //check user
+      const user = await User.findOne({ where: { email } });
+      if (!user) {
+        res.status(401).json({ message: "Invalid email/password" });
+        return;
+      }
+
+      //check password
+      const isPasswordValid = logIn(password, user.password);
+      if (!isPasswordValid) {
+        res.status(401).json({ message: "Invalid email/password" });
+        return;
+      }
     } catch (err) {
       console.log(err, "<<<<< ControllerUser.login");
       res.status(500).json({ message: "Internal Server Error" });
