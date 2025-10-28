@@ -1,9 +1,11 @@
+require("dotenv").config();
+
 const express = require("express");
 const Controller = require("./controllers/controller");
 const ControllerUser = require("./controllers/controllerUser");
 const ControllerCategory = require("./controllers/controllerCategory");
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: false }));
@@ -12,7 +14,7 @@ app.use(express.json());
 app.get("/", Controller.home);
 
 // user
-app.post("/addUser", ControllerUser.addUser);
+app.post("/add-user", ControllerUser.addUser);
 app.post("/login", ControllerUser.login);
 
 // public

@@ -1,6 +1,6 @@
 const { User } = require("../models");
 const { logIn } = require("../helpers/bcrypt.js");
-const { Op } = require("sequelize");
+const { signToken } = require("../helpers/jwt");
 class ControllerUser {
   static async addUser(req, res) {
     try {
@@ -53,6 +53,9 @@ class ControllerUser {
         res.status(401).json({ message: "Invalid email/password" });
         return;
       }
+
+      const token = signToken({ id: user.id });
+      res.status(200).json({ message: "Login Success", access_token: token });
     } catch (err) {
       console.log(err, "<<<<< ControllerUser.login");
       res.status(500).json({ message: "Internal Server Error" });
