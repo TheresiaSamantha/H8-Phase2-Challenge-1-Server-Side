@@ -2,7 +2,7 @@ const { User } = require("../models");
 const { logIn } = require("../helpers/bcrypt.js");
 const { signToken } = require("../helpers/jwt");
 class ControllerUser {
-  static async addUser(req, res) {
+  static async addUser(req, res, next) {
     try {
       const user = await User.create(req.body);
       res.status(201).json({
@@ -13,52 +13,49 @@ class ControllerUser {
         },
       });
     } catch (err) {
-      console.log(err, "<<<<< ControllerUser.register");
-      if (
-        err.name === "SequelizeValidationError" ||
-        err.name === "SequelizeUniqueConstraintError"
-      ) {
-        res.status(400).json({
-          message: err.errors.map((el) => {
-            return el.message;
-          }),
-        });
-      } else {
-        res.status(500).json({ message: "Internal Server Error" });
-      }
+      next(err);
     }
   }
-  static async login(req, res) {
-    const { email, password } = req.body;
-    // check input
-    if (!email) {
-      res.status(400).json({ message: "email is required" });
-      return;
-    }
-    if (!password) {
-      res.status(400).json({ message: "password is required" });
-      return;
-    }
+  static async login(req, res, next) {
     try {
+      const { email, password } = req.body;
+      // check input
+      if (!email) {
+        throw {
+          name: "BadRequest",
+          message: "email is required",
+        };
+      }
+      if (!password) {
+        throw {
+          name: "BadRequest",
+          message: "password is required",
+        };
+      }
+
       //check user
       const user = await User.findOne({ where: { email } });
       if (!user) {
-        res.status(401).json({ message: "Invalid email/password" });
-        return;
+        throw {
+          name: "UnathorizedError",
+          message: "Invalid email/password",
+        };
       }
 
       //check password
       const isPasswordValid = logIn(password, user.password);
       if (!isPasswordValid) {
-        res.status(401).json({ message: "Invalid email/password" });
-        return;
+        throw {
+          name: "UnathorizedError",
+          message: "Invalid email/password",
+        };
       }
 
       const token = signToken({ id: user.id });
       res.status(200).json({ message: "Login Success", access_token: token });
     } catch (err) {
       console.log(err, "<<<<< ControllerUser.login");
-      res.status(500).json({ message: "Internal Server Error" });
+      next(err);
     }
   }
 }

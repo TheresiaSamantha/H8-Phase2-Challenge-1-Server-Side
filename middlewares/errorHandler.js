@@ -1,11 +1,7 @@
 module.exports = function errorHandler(err, req, res, next) {
   console.log("errorHandler ~ output:", err);
   if (err.name === "BadRequest") {
-    res.status(400).json({
-      message: err.errors.map((el) => {
-        return el.message;
-      }),
-    });
+    res.status(400).json({ message: err.message });
   } else if (err.name === "UnathorizedError") {
     res.status(401).json({ message: err.message });
   } else if (err.name === "ForbiddenError") {
@@ -14,7 +10,11 @@ module.exports = function errorHandler(err, req, res, next) {
     err.name === "SequelizeValidationError" ||
     err.name === "SequelizeUniqueConstraintError"
   ) {
-    res.status(400).json({ message: err.errors[0].message });
+    res.status(400).json({
+      message: err.errors.map((el) => {
+        return el.message;
+      }),
+    });
   } else {
     res.status(500).json({ message: "Internal server error" });
   }
