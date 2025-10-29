@@ -49,6 +49,17 @@ app.get("/category", ControllerCategory.getCategory);
 app.post("/category", ControllerCategory.createCategory);
 app.put("/category/:id", ControllerCategory.updateCategory);
 
+//add gambar
+const multer = require("multer");
+const upload = multer({ storage: multer.memoryStorage() });
+
+app.patch(
+  "/cuisines/:id/cover-url",
+  // onlyUser,
+  upload.single("image"),
+  Controller.updateCoverUrlById
+);
+
 app.use(errorHandler);
 
 app.listen(port, () => {

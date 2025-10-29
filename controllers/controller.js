@@ -1,9 +1,33 @@
 const { Cuisine, User, Category } = require("../models");
-const { Op, Model } = require("sequelize");
+//import upload cloud
+const cloudinary = require("cloudinary").v2;
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 class Controller {
+  static async updateCoverUrlById(req, res, next) {
+    try {
+      console.log(req.file, req.body, "<<<< data upload gambar");
+
+      const dataUpload = `data:${
+        req.file.mimetype
+      };base64,${req.file.buffer.toString("base64")}`;
+      const result = await cloudinary.uploader.upload(dataUpload, {
+        folder: "Phase 2 - GC1",
+        public_id: req.body.name || req.file.originalname,
+      });
+
+      res.status(200).json({ message: "Cover url has been upload", result });
+    } catch (err) {
+      console.log(err, "<<<<< Controllor.updateCoverUrlById");
+      next(err);
+    }
+  }
   static async home(req, res, next) {
     try {
-      res.json({ message: "welcome home" });
+      res.status(200).json({ message: "welcome home" });
     } catch (err) {
       console.log(err, "<<<<< Controllor.home");
       next(err);
