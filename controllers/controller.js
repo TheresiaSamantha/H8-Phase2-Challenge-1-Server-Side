@@ -11,6 +11,11 @@ class Controller {
     try {
       console.log(req.file, req.body, "<<<< data upload gambar");
 
+      const data = await Cuisine.findByPk(req.params.id);
+      if (!data) {
+        throw { name: "NotFound", message: "Cuisine not found" };
+      }
+
       const dataUpload = `data:${
         req.file.mimetype
       };base64,${req.file.buffer.toString("base64")}`;
@@ -19,7 +24,8 @@ class Controller {
         public_id: req.body.name || req.file.originalname,
       });
 
-      res.status(200).json({ message: "Cover url has been upload", result });
+      await data.update({ imgUrl: result.secure_url });
+      res.status(200).json({ message: "Cover url has been upload" });
     } catch (err) {
       console.log(err, "<<<<< Controllor.updateCoverUrlById");
       next(err);
