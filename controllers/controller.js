@@ -1,5 +1,6 @@
 const { Cuisine, User, Category } = require("../models");
 const { Op, where } = require("sequelize");
+const qs = require("qs");
 
 //import upload cloud
 const cloudinary = require("cloudinary").v2;
@@ -43,10 +44,13 @@ class Controller {
   }
   static async getCuisines(req, res, next) {
     try {
-      const { filter, sort, search } = req.query;
-      console.log(" ini input filter = ", filter, "dan tipe", typeof filter);
+      const { filter, sort, search, page } = qs.parse(req.query);
 
-      let opt = { where: {} };
+      let opt = {
+        limit: 5,
+        offset: 0,
+        where: {},
+      };
       if (filter) {
         opt.where.CategoryId = filter;
       }
@@ -61,7 +65,17 @@ class Controller {
           [Op.iLike]: `%${search}%`,
         };
       }
-      let filterNum = Number(filter);
+
+      if (page) {
+        if (page.size) {
+          let jmlData = Number(page.size);
+          let skip = Number(page.number);
+          if (skip > 1) {
+            opt.offset = (skip - 1) * jmlData;
+          }
+          opt.limit = jmlData;
+        }
+      }
 
       const data = await Cuisine.findAll(opt);
       res.status(200).json(data);
