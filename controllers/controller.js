@@ -50,6 +50,12 @@ class Controller {
       if (filter) {
         opt.where.CategoryId = filter;
       }
+
+      if (sort) {
+        const ordering = sort[0] === "-" ? "DESC" : "ASC";
+        const columName = ordering === "DESC" ? sort.slice(1) : sort;
+        opt.order = [[columName, ordering]];
+      }
       if (search) {
         opt.where.name = {
           [Op.iLike]: `%${search}%`,
