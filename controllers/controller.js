@@ -1,4 +1,5 @@
 const { Cuisine, User, Category } = require("../models");
+
 //import upload cloud
 const cloudinary = require("cloudinary").v2;
 cloudinary.config({
@@ -41,6 +42,7 @@ class Controller {
   }
   static async getCuisines(req, res, next) {
     try {
+      const { filter, sort } = req.query;
       const data = await Cuisine.findAll();
       res.status(200).json(data);
     } catch (err) {
