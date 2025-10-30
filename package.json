@@ -7,7 +7,7 @@
     "test": "jest --detectOpenHandles --verbose --forceExit",
     "dev": "npx nodemon bin/www.js",
     "db:reset:test": "sequelize db:drop --env test && sequelize db:create --env test && sequelize db:migrate --env test && sequelize db:seed:all --env test",
-    "db:prepare:test": "sequelize db:migrate:undo:all --env test && sequelize db:migrate --env test && sequelize db:seed --seed 20251027130417-seed-User --env test"
+    "db:prepare:test": "sequelize db:migrate:undo:all --env test && sequelize db:migrate --env test && sequelize db:seed --seed 20251027130417-seed-User --env test && sequelize db:seed --seed 20251027130441-seed-Category --env test"
   },
   "repository": {
     "type": "git",
