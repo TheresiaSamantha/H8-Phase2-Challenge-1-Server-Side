@@ -10,17 +10,16 @@ const request = require("supertest");
 
 describe("Endpoint Post /cuisines", () => {
   test("- 200 Berhasil mendapatkan semua data", async () => {
-    // Kita seharusnya bener2 melakukan request
     const response = await request(app).get("/pub/cuisines");
 
     expect(response.status).toBe(200);
 
-    const dataArray = Array.isArray(response.body);
-    expect(dataArray).toBeTruthy();
+    const dataObject = typeof response.body === "object";
+    expect(dataObject).toBeTruthy();
 
-    expect(response.body).toHaveLength(20);
-    expect(response.body[0]).toHaveProperty("id", expect.any(Number));
-    expect(response.body[0]).toHaveProperty("name", expect.any(String));
+    expect(response.body.data).toHaveLength(5);
+    expect(response.body.data[0]).toHaveProperty("id", expect.any(Number));
+    expect(response.body.data[0]).toHaveProperty("name", expect.any(String));
   });
 });
 

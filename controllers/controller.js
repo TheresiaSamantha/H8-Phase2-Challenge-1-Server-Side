@@ -77,8 +77,14 @@ class Controller {
         }
       }
 
-      const data = await Cuisine.findAll(opt);
-      res.status(200).json(data);
+      const { rows, count } = await Cuisine.findAndCountAll(opt);
+      res.status(200).json({
+        data: rows,
+        totalPages: Math.ceil(count / opt.limit),
+        currentPage: Number(page?.number || 1),
+        totalData: count,
+        dataPerPage: opt.limit,
+      });
     } catch (err) {
       console.log(err, "<<<<< Controllor.getCuisines");
       next(err);
@@ -94,6 +100,8 @@ class Controller {
           },
         },
       });
+      // console.log(typeof data === "object" ? "benar" : "salah");
+
       res.status(200).json(data);
     } catch (err) {
       console.log(err, "<<<<< Controllor.getCuisines");

@@ -9,7 +9,7 @@ const app = require("../app");
 const request = require("supertest");
 
 //login
-describe("Endpoint Post /login", () => {
+describe("Endpoint Melakukan login - Post /login", () => {
   test("- 200 Berhasil Login dan terbentuk token", async () => {
     const input = {
       email: "siti.rahma@example.com",
