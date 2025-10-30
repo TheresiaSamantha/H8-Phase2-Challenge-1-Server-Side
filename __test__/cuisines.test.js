@@ -84,10 +84,98 @@ describe("Endpoint Get /cuisines/:id", () => {
   });
   test("- 404 Data tidak ditemukkan", async () => {
     // Kita seharusnya bener2 melakukan request
-    const response = await request(app).get("/pub/cuisines/100");
+    const response = await request(app)
+      .get("/pub/cuisines/100")
+      .set("Authorization", `Bearer ${access_token_admin}`);
 
     expect(response.status).toBe(404);
 
     expect(response.body).toHaveProperty("message", "Cuisine not found");
   });
 });
+
+describe("Endpoint Post /cuisines", () => {
+  test("- 201 Berhasil membuat entitas utama", async () => {
+    const staff = await User.findOne({
+      where: { email: "siti.rahma@example.com" },
+    });
+
+    const input = {
+      name: "Nasi Goreng Spesial",
+      description:
+        "Nasi goreng dengan ayam, telur, dan udang pilihan yang dimasak dengan bumbu rempah khas Indonesia.",
+      price: 28000,
+      imgUrl: "https://example.com/images/nasi_goreng_spesial.jpg",
+      CategoryId: 2,
+      AuthorId: staff.id,
+    };
+
+    const response = await request(app)
+      .post("/cuisines")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff}`);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toHaveProperty("message", "Cuisine created");
+  });
+  test("- 401 Gagal menjalankan fitur karena belum login", async () => {
+    const input = {
+      name: "Nasi Goreng Spesial",
+      description:
+        "Nasi goreng dengan ayam, telur, dan udang pilihan yang dimasak dengan bumbu rempah khas Indonesia.",
+      price: 28000,
+      imgUrl: "https://example.com/images/nasi_goreng_spesial.jpg",
+      CategoryId: 2,
+      AuthorId: 3,
+    };
+
+    const response = await request(app).post("/cuisines").send(input);
+
+    expect(response.status).toBe(401);
+    expect(response.body).toHaveProperty("message", "Invalid token");
+  });
+  test("- 400 Gagal ketika request body tidak sesuai (validation required)", async () => {
+    const input = {
+      description:
+        "Nasi goreng dengan ayam, telur, dan udang pilihan yang dimasak dengan bumbu rempah khas Indonesia.",
+      price: 28000,
+      imgUrl: "https://example.com/images/nasi_goreng_spesial.jpg",
+      CategoryId: 2,
+      AuthorId: 3,
+    };
+
+    const response = await request(app)
+      .post("/cuisines")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff}`);
+
+    expect(response.status).toBe(400);
+    expect(response.body).toHaveProperty("message", ["Name is required!"]);
+  });
+});
+
+// describe("Endpoint Put /cuisines/:id", () => {
+//   test("- 200 Berhasil update entitas utama", async () => {
+//     const input = {
+//       name: "Nasi Goreng Spesial diubah",
+//       description: "Ini telah diubah",
+//     };
+//     const response = await request(app)
+//       .put("/cuisines/20")
+//       .send(input)
+//       .set("Authorization", `Bearer ${access_token_staff}`);
+
+//     expect(response.status).toBe(200);
+//     expect(response.body).toHaveProperty("message", "Cuisine Update");
+//   });
+
+// test("- 401 Gagal menjalankan fitur karena belum login", async () => {});
+// test("- 4 Gagal karena token yang diberikan tidak valid", async () => {});
+// test("- 4 Gagal karena id entity yang dikirim tidak terdapat di database", async () => {});
+// test("- 403 Gagal menjalankan fitur ketika Staff mengolah data entity yang bukan miliknya", async () => {});
+// test("- 400 Gagal ketika request body yang diberikan tidak sesuai", async () => {});
+// });
+
+// describe("Endpoint Delete /cuisines/:id", () => {
+//   test("- 200 Berhasil menghapus entitas utama", async () => {});
+// });
