@@ -10,22 +10,22 @@ class Unathorized extends Error {
 }
 
 module.exports = async function authentication(req, res, next) {
-  console.log("1. > Req headers =====>", req.headers);
+  // console.log("1. > Req headers =====>", req.headers);
   if (!req.headers.authorization) {
     next(new Unathorized("Invalid token"));
     return;
   }
   const token = req.headers.authorization.split(" ")[1];
-  console.log("2. token:", token);
+  // console.log("2. token:", token);
 
   try {
     //*verify access token nya
     const data = verifyToken(token);
-    console.log("3. data:", data);
+    // console.log("3. data:", data);
 
     //*Kita cek ke db apakah user tersebut masih ada atau tidak
     const user = await User.findByPk(data.id);
-    console.log("4. user:", user);
+    // console.log("4. user:", user);
     if (!user) {
       next(new Unathorized("Invalid token"));
       return;

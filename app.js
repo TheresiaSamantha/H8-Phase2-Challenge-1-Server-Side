@@ -18,7 +18,6 @@ const onlyUser = require("./middlewares/onlyUser");
 const errorHandler = require("./middlewares/errorHandler");
 
 // use
-app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
@@ -62,6 +61,4 @@ app.patch(
 
 app.use(errorHandler);
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
-});
+module.exports = app;
