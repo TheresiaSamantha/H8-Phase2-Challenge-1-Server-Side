@@ -156,6 +156,7 @@ class Controller {
       if (!data) {
         throw { name: "NotFound", message: "Cuisine not found" };
       }
+      delete req.body.AuthorId;
       await data.update(req.body);
       res.status(200).json({ message: "Cuisine Update" });
     } catch (err) {

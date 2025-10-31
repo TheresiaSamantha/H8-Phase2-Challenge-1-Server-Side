@@ -4,12 +4,13 @@
 
 > Tuliskan API Docs kamu di sini
 
-# Endpoints
+## Endpoints
 
 List of available endpoints:
 
-- `POST /register`
 - `POST /login`
+- `GET /pub/cuisines`
+- `GET /pub/cuisines/:id`
 
 Routes below need authentication:
 
@@ -17,19 +18,119 @@ Routes below need authentication:
 - `GET /cuisines/:id`
 - `POST /cuisines`
 - `GET /category`
-- `GET /category/:id`
 - `POST /category`
+- `PU /category`
 
 Routes below need authorization:
 
 > The request user should be an admin
 
-- `DELETE /cuisines/:id`
-- `PUT /cuisines/:id`
-- `DELETE /category/:id`
-- `PUT /category/:id`
+- `POST /add-user`
 
-# 3. GET /cuisines
+Routes below need authorization:
+
+> The request user should be an admin and user owner
+
+- `PUT /cuisines/:id`
+- `DELETE /cuisines/:id`
+
+## 1. POST /add-user
+
+Description:
+
+- Mendaftarkan staff baru
+
+Request:
+
+- body:
+
+```json
+{
+  "email": "string",
+  "password": "string",
+  "userName": "string"
+}
+```
+
+_Response (201 - Created)_
+
+```json
+{
+  "message": "Add User Success",
+  "data": { "id": "number", "email": "string" }
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": [
+    "User Name is required!",
+    "Email already registered",
+    "Email is required",
+    "Email format is invalid",
+    "Password is required!",
+    "Password min 5 characters"
+  ]
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 2. POST /login
+
+Description:
+
+- Login into the system
+
+Request:
+
+- body:
+
+```json
+{
+  "email": "string",
+  "password": "string"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "message": "Login Success",
+  "access_token": "Bearer <access_token>"
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": "Invalid email/password"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 3. GET pub/cuisines
 
 Description:
 
@@ -45,7 +146,182 @@ _Response (200 - OK)_
   "price": "number",
   "imgUrl": "string",
   "CategoryId": "number",
-  "AuthorId": "number"
+  "AuthorId": "number",
+  "createdAt": "date",
+  "updatedAt": "date"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 4. GET pub/cuisines/:id
+
+Description:
+
+- Get satu data dari table Cuisines berdasarkan id yang dicari
+
+_Response (200 - OK)_
+
+```json
+{
+  "id": "number",
+  "name": "string",
+  "description": "string",
+  "price": "number",
+  "imgUrl": "string",
+  "CategoryId": "number",
+  "AuthorId": "number",
+  "createdAt": "date",
+  "updatedAt": "date"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 5. GET /cuisines
+
+Description:
+
+- Get semua data dari table Cuisines dan detail author nya
+
+Request:
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "id": "number",
+  "name": "string",
+  "description": "string",
+  "price": "number",
+  "imgUrl": "string",
+  "CategoryId": "number",
+  "createdAt": "date",
+  "updatedAt": "date",
+  "AuthorId": "number",
+  "User": {
+    "id": "number",
+    "userName": "string",
+    "email": "string",
+    "role": "string",
+    "phoneNumber": "string",
+    "address": "string",
+    "createdAt": "date",
+    "updatedAt": "date"
+  }
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 6. GET /cuisines/:id
+
+Description:
+
+- Get data dari table Cuisines dan detail author nya berdasarkan id yang dicari
+
+Request:
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "id": "number",
+  "name": "string",
+  "description": "string",
+  "price": "number",
+  "imgUrl": "string",
+  "CategoryId": "number",
+  "createdAt": "date",
+  "updatedAt": "date",
+  "AuthorId": "number",
+  "User": {
+    "id": "number",
+    "userName": "string",
+    "email": "string",
+    "role": "string",
+    "phoneNumber": "string",
+    "address": "string",
+    "createdAt": "date",
+    "updatedAt": "date"
+  }
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 7. GET /category
+
+Description:
+
+- Get semua data dari table Categories
+
+Request:
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "id": "number",
+  "name": "string",
+  "createdAt": "date",
+  "updatedAt": "date"
 }
 ```
 

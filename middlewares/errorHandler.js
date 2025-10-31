@@ -1,5 +1,4 @@
 module.exports = function errorHandler(err, req, res, next) {
-  // console.log("5. errorHandler ~ output:", err);
   if (err.name === "BadRequest") {
     res.status(400).json({ message: err.message });
   } else if (

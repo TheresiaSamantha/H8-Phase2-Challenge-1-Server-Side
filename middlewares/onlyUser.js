@@ -2,14 +2,14 @@ const { Cuisine } = require("../models");
 
 const onlyUser = async (req, res, next) => {
   const { id } = req.params;
-  const cekUser = await Cuisine.findByPk(id);
-  if (!cekUser) {
+  const cekCuisine = await Cuisine.findByPk(id);
+  if (!cekCuisine) {
     next({ name: "NotFound", message: "Data not found" });
   }
-  // console.log("Id usernya adalah:", cekUser.AuthorId);
+  // console.log("Id usernya adalah:", cekCuisine.AuthorId);
 
   // console.log("> req.user", req.user.toJSON());
-  if (req.user.id === cekUser.AuthorId) {
+  if (req.user.id === cekCuisine.AuthorId) {
     next();
   } else if (req.user.role === "Admin") {
     next();

@@ -14,6 +14,7 @@ const { queryInterface } = sequelize;
 
 let access_token_admin;
 let access_token_staff;
+let access_token_staff2;
 
 beforeAll(async () => {
   //seeding
@@ -32,9 +33,13 @@ beforeAll(async () => {
   const staff = await User.findOne({
     where: { email: "siti.rahma@example.com" },
   });
+  const staff2 = await User.findOne({
+    where: { email: "andi.pratama@example.com" },
+  });
   console.log(admin, "<<< admin");
   access_token_admin = signToken({ id: admin.id });
   access_token_staff = signToken({ id: staff.id });
+  access_token_staff2 = signToken({ id: staff2.id });
 });
 
 afterAll(async () => {
@@ -154,27 +159,87 @@ describe("Endpoint Post /cuisines", () => {
   });
 });
 
-// describe("Endpoint Put /cuisines/:id", () => {
-//   test("- 200 Berhasil update entitas utama", async () => {
-//     const input = {
-//       name: "Nasi Goreng Spesial diubah",
-//       description: "Ini telah diubah",
-//     };
-//     const response = await request(app)
-//       .put("/cuisines/20")
-//       .send(input)
-//       .set("Authorization", `Bearer ${access_token_staff}`);
+describe("Endpoint Put /cuisines/:id", () => {
+  test("- 200 Berhasil update entitas utama", async () => {
+    const input = {
+      name: "Nasi Goreng Spesial diubah",
+      description: "Ini telah diubah",
+    };
+    const response = await request(app)
+      .put("/cuisines/16")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff}`);
 
-//     expect(response.status).toBe(200);
-//     expect(response.body).toHaveProperty("message", "Cuisine Update");
-//   });
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty("message", "Cuisine Update");
+  });
 
-// test("- 401 Gagal menjalankan fitur karena belum login", async () => {});
-// test("- 4 Gagal karena token yang diberikan tidak valid", async () => {});
-// test("- 4 Gagal karena id entity yang dikirim tidak terdapat di database", async () => {});
-// test("- 403 Gagal menjalankan fitur ketika Staff mengolah data entity yang bukan miliknya", async () => {});
-// test("- 400 Gagal ketika request body yang diberikan tidak sesuai", async () => {});
-// });
+  test("- 401 Gagal menjalankan fitur karena belum login", async () => {
+    const input = {
+      name: "Nasi Goreng Spesial diubah",
+      description: "Ini telah diubah",
+    };
+    const response = await request(app).put("/cuisines/16").send(input);
+
+    expect(response.status).toBe(401);
+    expect(response.body).toHaveProperty("message", "Invalid token");
+  });
+  test("- 401 Gagal karena token yang diberikan tidak valid", async () => {
+    const input = {
+      name: "Nasi Goreng Spesial diubah",
+      description: "Ini telah diubah",
+    };
+    const response = await request(app)
+      .put("/cuisines/16")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff.slice(1)}`);
+
+    expect(response.status).toBe(401);
+    expect(response.body).toHaveProperty("message", "Invalid token");
+  });
+  test("- 404 Gagal karena id entity yang dikirim tidak terdapat di database", async () => {
+    const input = {
+      name: "Nasi Goreng Spesial diubah",
+      description: "Ini telah diubah",
+    };
+    const response = await request(app)
+      .put("/cuisines/160")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff}`);
+
+    expect(response.status).toBe(404);
+    expect(response.body).toHaveProperty("message", "Data not found");
+  });
+  test("- 403 Gagal menjalankan fitur ketika Staff mengolah data entity yang bukan miliknya", async () => {
+    const input = {
+      name: "Nasi Goreng Spesial diubah",
+      description: "Ini telah diubah",
+    };
+    const response = await request(app)
+      .put("/cuisines/16")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff2}`);
+
+    expect(response.status).toBe(403);
+    expect(response.body).toHaveProperty(
+      "message",
+      "Bukan pengguna yang bisa akses"
+    );
+  });
+  test("- 400 Gagal ketika request body yang diberikan tidak sesuai", async () => {
+    const input = {
+      name: "",
+      description: "Ini telah diubah",
+    };
+    const response = await request(app)
+      .put("/cuisines/16")
+      .send(input)
+      .set("Authorization", `Bearer ${access_token_staff}`);
+
+    expect(response.status).toBe(400);
+    expect(response.body).toHaveProperty("message", ["Name is required!"]);
+  });
+});
 
 // describe("Endpoint Delete /cuisines/:id", () => {
 //   test("- 200 Berhasil menghapus entitas utama", async () => {});
