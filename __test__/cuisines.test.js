@@ -241,6 +241,46 @@ describe("Endpoint Put /cuisines/:id", () => {
   });
 });
 
-// describe("Endpoint Delete /cuisines/:id", () => {
-//   test("- 200 Berhasil menghapus entitas utama", async () => {});
-// });
+describe("Endpoint Delete /cuisines/:id", () => {
+  test("- 200 Berhasil menghapus entitas utama", async () => {
+    const response = await request(app)
+      .delete("/cuisines/21")
+      .set("Authorization", `Bearer ${access_token_staff}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty("message", "Cuisine deleted");
+  });
+  test("- 401 Gagal menjalankan fitur karena belum login", async () => {
+    const response = await request(app).delete("/cuisines/16");
+
+    expect(response.status).toBe(401);
+    expect(response.body).toHaveProperty("message", "Invalid token");
+  });
+  test("- 401 Gagal karena token yang diberikan tidak valid", async () => {
+    const response = await request(app)
+      .delete("/cuisines/16")
+      .set("Authorization", `Bearer ${access_token_staff.slice(1)}`);
+
+    expect(response.status).toBe(401);
+    expect(response.body).toHaveProperty("message", "Invalid token");
+  });
+  test("- 404 Gagal karena id entity yang dikirim tidak terdapat di database", async () => {
+    const response = await request(app)
+      .delete("/cuisines/160")
+      .set("Authorization", `Bearer ${access_token_staff}`);
+
+    expect(response.status).toBe(404);
+    expect(response.body).toHaveProperty("message", "Data not found");
+  });
+  test("- 403 Gagal menjalankan fitur ketika Staff mengolah data entity yang bukan miliknya", async () => {
+    const response = await request(app)
+      .delete("/cuisines/16")
+      .set("Authorization", `Bearer ${access_token_staff2}`);
+
+    expect(response.status).toBe(403);
+    expect(response.body).toHaveProperty(
+      "message",
+      "Bukan pengguna yang bisa akses"
+    );
+  });
+});
