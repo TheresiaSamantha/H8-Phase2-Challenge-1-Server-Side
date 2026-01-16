@@ -45,20 +45,24 @@ class Controller {
   static async getCuisines(req, res, next) {
     try {
       const { filter, sort, search, page } = qs.parse(req.query);
+      console.log("🚀 ~ Controller ~ getCuisines ~ page:", page);
 
       let opt = {
-        limit: 5,
+        limit: 10,
         offset: 0,
         where: {},
+        order: [
+          ["id", "ASC"], // or 'DESC'
+        ],
       };
       if (filter) {
         opt.where.CategoryId = filter;
       }
 
       if (sort) {
-        const ordering = sort[0] === "-" ? "DESC" : "ASC";
-        const columName = ordering === "DESC" ? sort.slice(1) : sort;
-        opt.order = [[columName, ordering]];
+        // const ordering = sort[0] === "-" ? "DESC" : "ASC";
+        // const columName = ordering === "DESC" ? sort.slice(1) : sort;
+        opt.order = [["createdAt", sort]];
       }
       if (search) {
         opt.where.name = {
@@ -67,21 +71,27 @@ class Controller {
       }
 
       if (page) {
-        if (page.size) {
-          let jmlData = Number(page.size);
-          let skip = Number(page.number);
-          if (skip > 1) {
-            opt.offset = (skip - 1) * jmlData;
-          }
-          opt.limit = jmlData;
+        // if (page.size) {
+        //   let jmlData = Number(page.size);
+        //   let skip = Number(page.number);
+        //   if (skip > 1) {
+        //     opt.offset = (skip - 1) * jmlData;
+        //   }
+        //   opt.limit = jmlData;
+        // }
+        let skip = Number(page);
+        console.log("🚀 ~ Controller ~ getCuisines ~ skip:", skip);
+        if (skip > 1) {
+          opt.offset = (skip - 1) * 10;
         }
+        opt.limit = 10;
       }
 
       const { rows, count } = await Cuisine.findAndCountAll(opt);
       res.status(200).json({
         data: rows,
         totalPages: Math.ceil(count / opt.limit),
-        currentPage: Number(page?.number || 1),
+        currentPage: Number(page),
         totalData: count,
         dataPerPage: opt.limit,
       });

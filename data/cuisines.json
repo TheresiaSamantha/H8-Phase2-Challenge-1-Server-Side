@@ -3,7 +3,7 @@
     "name": "Tahu Isi",
     "description": "Tahu goreng berisi sayuran segar dan rempah pilihan.",
     "price": 12000,
-    "imgUrl": "https://example.com/images/tahu_isi.jpg",
+    "imgUrl": "https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp",
     "CategoryId": 1,
     "AuthorId": 1
   },
@@ -11,7 +11,7 @@
     "name": "Sate Ayam",
     "description": "Potongan daging ayam dibakar dengan bumbu kacang khas.",
     "price": 25000,
-    "imgUrl": "https://example.com/images/sate_ayam.jpg",
+    "imgUrl": "https://assets.unileversolutions.com/v1/126151706.png",
     "CategoryId": 2,
     "AuthorId": 2
   },
@@ -19,7 +19,7 @@
     "name": "Nasi Goreng Spesial",
     "description": "Nasi goreng dengan telur, ayam, dan udang pilihan.",
     "price": 28000,
-    "imgUrl": "https://example.com/images/nasi_goreng_spesial.jpg",
+    "imgUrl": "https://assets.unileversolutions.com/recipes-v3/258055-default.jpg?im=AspectCrop=(720,459);Resize=(720,459)",
     "CategoryId": 2,
     "AuthorId": 3
   },
@@ -27,7 +27,7 @@
     "name": "Es Campur",
     "description": "Minuman manis berisi buah segar, cincau, dan sirup.",
     "price": 18000,
-    "imgUrl": "https://example.com/images/es_campur.jpg",
+    "imgUrl": "https://img-global.cpcdn.com/recipes/ba3cdf8c16af59c2/680x781cq80/es-campur-foto-resep-utama.jpg",
     "CategoryId": 4,
     "AuthorId": 4
   },
@@ -35,7 +35,7 @@
     "name": "Kue Lapis",
     "description": "Kue tradisional dengan lapisan warna-warni yang manis dan lembut.",
     "price": 10000,
-    "imgUrl": "https://example.com/images/kue_lapis.jpg",
+    "imgUrl": "https://hypeabis.id/assets/content/202301081500550000004.jpg",
     "CategoryId": 3,
     "AuthorId": 5
   },
@@ -43,7 +43,7 @@
     "name": "Gado-Gado",
     "description": "Sayuran rebus dengan saus kacang gurih khas Indonesia.",
     "price": 22000,
-    "imgUrl": "https://example.com/images/gado_gado.jpg",
+    "imgUrl": "https://i0.wp.com/resepkoki.id/wp-content/uploads/2017/02/Resep-Gado-Gado.jpg?fit=500%2C479&ssl=1",
     "CategoryId": 5,
     "AuthorId": 2
   },
@@ -51,7 +51,7 @@
     "name": "Ikan Bakar Jimbaran",
     "description": "Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.",
     "price": 45000,
-    "imgUrl": "https://example.com/images/ikan_bakar.jpg",
+    "imgUrl": "https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg",
     "CategoryId": 6,
     "AuthorId": 3
   },
@@ -59,7 +59,7 @@
     "name": "Burger Keju",
     "description": "Burger sapi dengan keju leleh dan saus spesial.",
     "price": 32000,
-    "imgUrl": "https://example.com/images/burger_keju.jpg",
+    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cheeseburger.jpg/250px-Cheeseburger.jpg",
     "CategoryId": 7,
     "AuthorId": 1
   },
@@ -67,7 +67,7 @@
     "name": "Nasi Liwet Sunda",
     "description": "Nasi gurih khas Sunda disajikan dengan ikan asin dan lalapan.",
     "price": 30000,
-    "imgUrl": "https://example.com/images/nasi_liwet.jpg",
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS3VUcD6wZw0obWypwHZxVeycaMNHYz3RbIQ&s",
     "CategoryId": 8,
     "AuthorId": 4
   },
@@ -75,7 +75,7 @@
     "name": "Pisang Goreng",
     "description": "Pisang matang digoreng hingga renyah dan manis alami.",
     "price": 10000,
-    "imgUrl": "https://example.com/images/pisang_goreng.jpg",
+    "imgUrl": "https://asset.kompas.com/crops/eABDv6XX5_YQPkqFA7gVfmtXq6E=/0x0:1056x704/1200x800/data/photo/2025/09/24/68d37921c8b99.jpg",
     "CategoryId": 1,
     "AuthorId": 5
   },
@@ -83,7 +83,7 @@
     "name": "Mie Goreng Jawa",
     "description": "Mie goreng khas Jawa dengan ayam dan sayuran segar.",
     "price": 27000,
-    "imgUrl": "https://example.com/images/mie_goreng_jawa.jpg",
+    "imgUrl": "https://img-global.cpcdn.com/recipes/9d345d51b92033ae/640x640sq80/photo.webp",
     "CategoryId": 2,
     "AuthorId": 3
   },
@@ -91,7 +91,7 @@
     "name": "Puding Cokelat",
     "description": "Puding lembut dengan rasa cokelat pekat dan susu manis.",
     "price": 15000,
-    "imgUrl": "https://example.com/images/puding_cokelat.jpg",
+    "imgUrl": "https://bakewithshivesh.com/wp-content/uploads/2023/03/IMG_9956-scaled.jpg",
     "CategoryId": 3,
     "AuthorId": 2
   },
@@ -99,7 +99,7 @@
     "name": "Es Teh Manis",
     "description": "Minuman teh hitam dingin dengan gula pasir alami.",
     "price": 8000,
-    "imgUrl": "https://example.com/images/es_teh_manis.jpg",
+    "imgUrl": "https://bebekjoer.com/wp-content/uploads/2024/06/teh-manis-tawar-ice-scaled.jpg",
     "CategoryId": 4,
     "AuthorId": 1
   },
@@ -107,7 +107,7 @@
     "name": "Salad Sayur Vegan",
     "description": "Campuran sayuran segar dengan saus vinaigrette ringan.",
     "price": 25000,
-    "imgUrl": "https://example.com/images/salad_vegan.jpg",
+    "imgUrl": "https://res.cloudinary.com/dk0z4ums3/image/upload/v1671154443/attached_image/resep-salad-sayur-untuk-diet-yang-nikmat-dan-mudah-dibuat-0-alodokter.jpg",
     "CategoryId": 5,
     "AuthorId": 4
   },

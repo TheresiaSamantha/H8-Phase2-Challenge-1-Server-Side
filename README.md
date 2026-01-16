@@ -19,7 +19,7 @@ Routes below need authentication:
 - `POST /cuisines`
 - `GET /category`
 - `POST /category`
-- `PU /category`
+- `PUT /category/:id`
 
 Routes below need authorization:
 
@@ -34,59 +34,7 @@ Routes below need authorization:
 - `PUT /cuisines/:id`
 - `DELETE /cuisines/:id`
 
-## 1. POST /add-user
-
-Description:
-
-- Mendaftarkan staff baru
-
-Request:
-
-- body:
-
-```json
-{
-  "email": "string",
-  "password": "string",
-  "userName": "string"
-}
-```
-
-_Response (201 - Created)_
-
-```json
-{
-  "message": "Add User Success",
-  "data": { "id": "number", "email": "string" }
-}
-```
-
-_Response (400 - Bad Request)_
-
-```json
-{
-  "message": [
-    "User Name is required!",
-    "Email already registered",
-    "Email is required",
-    "Email format is invalid",
-    "Password is required!",
-    "Password min 5 characters"
-  ]
-}
-```
-
-_Response (500 - Internal Server Error)_
-
-```json
-{
-  "message": "Internal Server Error"
-}
-```
-
-&nbsp;
-
-## 2. POST /login
+## 1. POST /login
 
 Description:
 
@@ -130,7 +78,7 @@ _Response (500 - Internal Server Error)_
 
 &nbsp;
 
-## 3. GET pub/cuisines
+## 2. GET pub/cuisines
 
 Description:
 
@@ -162,7 +110,7 @@ _Response (500 - Internal Server Error)_
 
 &nbsp;
 
-## 4. GET pub/cuisines/:id
+## 3. GET pub/cuisines/:id
 
 Description:
 
@@ -194,7 +142,7 @@ _Response (500 - Internal Server Error)_
 
 &nbsp;
 
-## 5. GET /cuisines
+## 4. GET /cuisines
 
 Description:
 
@@ -246,7 +194,7 @@ _Response (500 - Internal Server Error)_
 
 &nbsp;
 
-## 6. GET /cuisines/:id
+## 5. GET /cuisines/:id
 
 Description:
 
@@ -298,6 +246,77 @@ _Response (500 - Internal Server Error)_
 
 &nbsp;
 
+## 6. POST /cuisines
+
+Description:
+
+- Membuat cuisines baru
+
+Request:
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+- body:
+
+```json
+{
+  "name": "string",
+  "description": "string",
+  "price": "number",
+  "imgUrl": "string",
+  "CategoryId": "number",
+  "AuthorId": "number"
+}
+```
+
+_Response (201 - Created)_
+
+```json
+{
+  "message": "Cuisine created",
+  "data": {
+    "title": "string",
+    "synopsis": "string",
+    "coverUrl": "number",
+    "releaseDate": "string",
+    "duration": "number",
+    "isNowShowing": "boolean"
+  }
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": ["Validation error message"]
+}
+```
+
+_Response (401 - Unauthorized)_
+
+```json
+{
+  "message": "Invalid token"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+&nbsp;
+
 ## 7. GET /category
 
 Description:
@@ -330,6 +349,350 @@ _Response (500 - Internal Server Error)_
 ```json
 {
   "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 8. POST /category
+
+Description:
+
+- Membuat category baru
+
+Request:
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+- body:
+
+```json
+{
+  "name": "string"
+}
+```
+
+_Response (201 - Created)_
+
+```json
+{
+  "message": "Category created",
+  "data": {
+    "name": "string"
+  }
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": ["Name is required!"]
+}
+```
+
+_Response (401 - Unauthorized)_
+
+```json
+{
+  "message": "Invalid token"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+&nbsp;
+
+## 9. PUT /category/:id
+
+Description:
+
+- Memngubah category berdasarkan id
+
+Request:
+
+- params:
+
+```json
+{
+  "id": "number (required)"
+}
+```
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+- body:
+
+```json
+{
+  "name": "name"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "message": "Category Update"
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": ["Name is required!"]
+}
+```
+
+_Response (401 - Unauthorized)_
+
+```json
+{
+  "message": "Invalid token"
+}
+```
+
+_Response (404 - Not Found)_
+
+```json
+{
+  "message": "Category not found"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+&nbsp;
+
+## 10. POST /add-user
+
+Description:
+
+- Mendaftarkan staff baru
+
+Request:
+
+- body:
+
+```json
+{
+  "email": "string",
+  "password": "string",
+  "userName": "string"
+}
+```
+
+_Response (201 - Created)_
+
+```json
+{
+  "message": "Add User Success",
+  "data": { "id": "number", "email": "string" }
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": [
+    "User Name is required!",
+    "Email already registered",
+    "Email is required",
+    "Email format is invalid",
+    "Password is required!",
+    "Password min 5 characters"
+  ]
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal Server Error"
+}
+```
+
+&nbsp;
+
+## 11. PUT /cuisines/:id
+
+Description:
+
+- mengubah data cuisines berdasarkan id
+
+Request:
+
+- params:
+
+```json
+{
+  "id": "number (required)"
+}
+```
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+- body:
+
+```json
+{
+  "title": "string",
+  "synopsis": "string",
+  "coverUrl": "number",
+  "releaseDate": "string",
+  "duration": "number",
+  "isNowShowing": "boolean"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "message": "Cuisine Update"
+}
+```
+
+_Response (400 - Bad Request)_
+
+```json
+{
+  "message": [
+    "Validation error message 1",
+    "Validation error message 2",
+    "dan lainnya"
+  ]
+}
+```
+
+_Response (401 - Unauthorized)_
+
+```json
+{
+  "message": "Invalid token"
+}
+```
+
+_Response (403 - Forbidden)_
+
+```json
+{
+  "message": "Bukan pengguna yang bisa akses"
+}
+```
+
+_Response (404 - Not Found)_
+
+```json
+{
+  "message": "Data not found"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+&nbsp;
+
+## 12. DELETE /cuisines/:id
+
+Description:
+
+- Menghapus data cuisines berdasarkan id
+
+Request:
+
+- params:
+
+```json
+{
+  "id": "number (required)"
+}
+```
+
+- headers:
+
+```json
+{
+  "Authorization": "Bearer <access_token>"
+}
+```
+
+_Response (200 - OK)_
+
+```json
+{
+  "message": "Cuisine deleted"
+}
+```
+
+_Response (401 - Unauthorized)_
+
+```json
+{
+  "message": "Invalid token"
+}
+```
+
+_Response (403 - Forbidden)_
+
+```json
+{
+  "message": "Bukan pengguna yang bisa akses"
+}
+```
+
+_Response (404 - Not Found)_
+
+```json
+{
+  "message": "Data not found"
+}
+```
+
+_Response (500 - Internal Server Error)_
+
+```json
+{
+  "message": "Internal server error"
 }
 ```
 

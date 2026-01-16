@@ -4,7 +4,6 @@ require("dotenv").config();
 // express
 const express = require("express");
 const app = express();
-const port = process.env.PORT;
 
 // Controller
 const Controller = require("./controllers/controller");
@@ -17,9 +16,13 @@ const guardAdmin = require("./middlewares/guardAdmin");
 const onlyUser = require("./middlewares/onlyUser");
 const errorHandler = require("./middlewares/errorHandler");
 
+// coordinat ke font end
+var cors = require("cors");
+
 // use
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+app.use(cors());
 
 // landpage
 app.get("/", Controller.home);
@@ -30,6 +33,7 @@ app.post("/login", ControllerUser.login);
 // public
 app.get("/pub/cuisines", Controller.getCuisines);
 app.get("/pub/cuisines/:id", Controller.getCuisinesId);
+app.get("/category", ControllerCategory.getCategory);
 
 app.use(authentication);
 
@@ -44,7 +48,6 @@ app.put("/cuisines/:id", onlyUser, Controller.updateCuisines);
 app.delete("/cuisines/:id", onlyUser, Controller.deleteCuisines);
 
 //table support
-app.get("/category", ControllerCategory.getCategory);
 app.post("/category", ControllerCategory.createCategory);
 app.put("/category/:id", ControllerCategory.updateCategory);
 
